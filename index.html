@@ -5,88 +5,189 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Rellix Key System</title>
+
 <style>
-*{box-sizing:border-box}
-body{
- margin:0;min-height:100vh;background:#080710;color:white;
- font-family:Arial,sans-serif;display:flex;align-items:center;
- justify-content:center;padding:20px;
- background-image:radial-gradient(ellipse at 50% 20%,#28134b 0%,transparent 55%);
+* {
+    box-sizing: border-box;
 }
-.card{
- width:100%;max-width:460px;padding:35px 28px;
- background:#12111d;border:1px solid #393052;border-radius:22px;
- box-shadow:0 0 55px #7136aa22;text-align:center;
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #080710;
+    color: white;
+    font-family: Arial, sans-serif;
 }
-.logo{font-size:30px;font-weight:900;letter-spacing:1px}
-.logo span{color:#a66aff}
-.sub{color:#aaa;margin:12px 0 28px;font-size:14px}
-.progress{height:7px;background:#292536;border-radius:10px;margin:22px 0}
-.bar{height:100%;width:0;background:linear-gradient(90deg,#813cff,#c18aff);border-radius:10px;transition:.3s}
-.steps{display:flex;justify-content:space-between;color:#aaa;font-size:12px}
-.step{padding:18px;background:#1b1928;border:1px solid #39334c;border-radius:13px;margin:12px 0;text-align:left}
-.step strong{display:block;margin-bottom:7px}
-.step small{color:#aaa}
-button{
- width:100%;padding:15px;border:0;border-radius:11px;
- background:linear-gradient(100deg,#7135d9,#a35cff);
- color:white;font-weight:bold;font-size:15px;cursor:pointer;margin-top:15px;
+
+.container {
+    width: 90%;
+    max-width: 430px;
+    padding: 30px;
+    background: #151321;
+    border: 1px solid #34234f;
+    border-radius: 18px;
+    box-shadow: 0 0 35px #7028c955;
 }
-button:disabled{opacity:.4;cursor:not-allowed}
-select{width:100%;padding:13px;background:#201d2d;color:white;border:1px solid #51436b;border-radius:10px;margin-top:12px}
-#status{color:#c49aff;font-size:13px;margin-top:18px;min-height:20px}
-footer{color:#777;font-size:11px;margin-top:28px}
+
+h1 {
+    text-align: center;
+    color: #a855f7;
+    font-size: 27px;
+}
+
+.subtitle {
+    text-align: center;
+    color: #aaa;
+    font-size: 14px;
+}
+
+.step {
+    padding: 16px;
+    margin-top: 20px;
+    background: #211d30;
+    border: 1px solid #39304d;
+    border-radius: 10px;
+}
+
+select, button {
+    width: 100%;
+    padding: 13px;
+    margin-top: 14px;
+    border: none;
+    border-radius: 8px;
+    font-size: 15px;
+}
+
+select {
+    background: #29243a;
+    color: white;
+}
+
+button {
+    background: linear-gradient(90deg,#792cf5,#a855f7);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+button:disabled {
+    opacity: .4;
+    cursor: not-allowed;
+}
+
+#status {
+    text-align: center;
+    color: #c084fc;
+    margin-top: 20px;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+footer {
+    text-align: center;
+    color: #666;
+    font-size: 11px;
+    margin-top: 25px;
+}
 </style>
 </head>
+
 <body>
-<div class="card">
- <div class="logo">RELLIX <span>KEY SYSTEM</span></div>
- <p class="sub">Complete 2 quick steps to unlock your script key.</p>
 
- <div class="steps">
-  <span id="stepText">Step 0 of 2 completed</span>
-  <span id="percent">0%</span>
- </div>
- <div class="progress"><div class="bar" id="bar"></div></div>
+<div class="container">
 
- <div class="step">
-  <strong>01 — First Advertisement</strong>
-  <small>Choose your preferred advertisement provider.</small>
- </div>
+<h1>RELLIX KEY SYSTEM</h1>
 
- <select id="provider">
-  <option value="workink">Work.ink</option>
-  <option value="lootlabs">LootLabs</option>
- </select>
+<p class="subtitle">
+Complete 2 advertisement steps to continue.
+</p>
 
- <button id="start" onclick="startStep()">Start Step 1</button>
+<div class="step">
+<strong>01 — First Advertisement</strong>
+<p>Choose your preferred advertisement provider.</p>
 
- <div class="step">
-  <strong>02 — Second Advertisement</strong>
-  <small>Complete another advertisement to unlock your key.</small>
- </div>
+<select id="provider">
+<option value="workink">Work.ink</option>
+<option value="lootlabs">LootLabs</option>
+</select>
 
- <div id="status">Waiting to start...</div>
+<button id="start" onclick="startStep()">
+Start Step 1
+</button>
+</div>
 
- <footer>© 2026 Rellix Key System. All rights reserved.</footer>
+<div class="step">
+<strong>02 — Second Advertisement</strong>
+<p>Complete another advertisement to continue.</p>
+
+<button id="second" onclick="startSecond()" disabled>
+Start Step 2
+</button>
+</div>
+
+<div id="status">
+Waiting to start...
+</div>
+
+<footer>
+© 2026 Rellix Key System. All rights reserved.
+</footer>
+
 </div>
 
 <script>
-// Add your actual provider links here later.
+
+// Advertisement links
 const AD_LINKS = {
- workink: "",
- lootlabs: ""
+    workink: "https://work.ink/3gCt/rellix-hub-key-system",
+    lootlabs: ""
 };
 
-function startStep(){
- const provider=document.getElementById("provider").value;
- if(!AD_LINKS[provider]){
-  document.getElementById("status").textContent=
-   "Advertisement link not configured yet. Please try again later.";
-  return;
- }
- window.location.href=AD_LINKS[provider];
+let completedFirst = false;
+let completedSecond = false;
+
+function startStep() {
+    const provider = document.getElementById("provider").value;
+    const link = AD_LINKS[provider];
+
+    if (!link) {
+        document.getElementById("status").textContent =
+            "Advertisement link not configured yet.";
+        return;
+    }
+
+    document.getElementById("status").textContent =
+        "Advertisement opened. Complete it to continue.";
+
+    window.open(link, "_blank");
 }
+
+function startSecond() {
+    if (!completedFirst) {
+        return;
+    }
+
+    const provider = document.getElementById("provider").value;
+    const link = AD_LINKS[provider];
+
+    if (!link) {
+        document.getElementById("status").textContent =
+            "Advertisement link not configured yet.";
+        return;
+    }
+
+    window.open(link, "_blank");
+}
+
+// NOTE:
+// This starter page does not verify ad completion.
+// Real completion verification and secure key generation
+// must be implemented using the ad provider's server callbacks.
+
 </script>
+
 </body>
 </html>
